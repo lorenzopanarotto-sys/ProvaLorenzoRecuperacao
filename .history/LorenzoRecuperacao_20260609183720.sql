@@ -1,0 +1,3 @@
+create database Empresa;
+use Empresa;
+createtable Colaboradores 

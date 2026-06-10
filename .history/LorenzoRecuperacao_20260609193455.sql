@@ -1,0 +1,49 @@
+create database Empresa;
+use Empresa;
+create table Colaboradores (
+    id_colaborador int primary key auto_increment,
+    nome_colaborador varchar(100),
+    cpf varchar(100) ,
+    email varchar(100),
+    cargo varchar(100),
+    data_adimisao date
+);
+create table Departamento (
+    identificador int key auto_increment,
+    nome_depart varchar(100),
+    localizacao varchar(100)
+);
+create table Equipamentos (
+    id_equipamento int primary key auto_increment,
+    equipamento varchar(100),
+    patrimonio decimal(10,00),
+    descricao varchar(1000),
+    fabricante varchar(100),
+    modelo varchar(100),
+    data_aquisicao date,
+    status_equipamento varchar(100)
+);
+create table Fornecedor (
+    razao_social varchar(100),
+    cnpj varchar(100),
+    telefone varchar(11),
+    cidade varchar(100)
+)
+create table Suporte_Tecnico (
+
+)
+
+insert into Colaboradores (nome_colaborador, cpf, email, cargo, data_adimisao)values
+('Valentim', '123456789', 'valentim@email', 'Diretor', '2025-04-30'),
+('Roberto', '234567891', 'roberto@email', 'Cordenador', '2025-03-07'),
+('Lucas', '345678912', 'lucas@email','Tecnico','2025-09-12');
+-- id_exemplo primary key auto_increment
+insert into Departamento (nome_depart, localizacao)values
+('Produção', 'R. General Jokyz'),
+('Engenharia', 'R. Presidente Ghost'),
+('Qualidade', 'Av. Geladas'),
+('Logística', 'Av. Bahnana'),
+('Tecnologia e Informação', 'Av. do Chá' );
+
+insert into Equipamentos (equipamento, patrimonio, descricao, fabricante, modelo, data_aquisicao, status_equipamento)values
+('Computador', 5000,00, 'Computador DELL')

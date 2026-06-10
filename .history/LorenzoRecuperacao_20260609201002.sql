@@ -1,0 +1,76 @@
+create database Empresa;
+use Empresa;
+create table Colaboradores (
+    id_colaborador int primary key auto_increment,
+    nome_colaborador varchar(100),
+    cpf varchar(100) ,
+    email varchar(100),
+    cargo varchar(100),
+    data_adimisao date
+);
+create table Departamento (
+    identificador int key auto_increment,
+    nome_depart varchar(100),
+    localizacao varchar(100)
+);
+create table Equipamentos (
+    id_equipamento int primary key auto_increment,
+    equipamento varchar(100),
+    patrimonio int,
+    descricao varchar(1000),
+    fabricante varchar(100),
+    modelo varchar(100),
+    data_aquisicao date,
+    status_equipamento varchar(100),
+    categoria varchar(100)
+);
+create table Fornecedor (
+    id_fornecedor int primary key auto_increment,
+    razao_social varchar(100),
+    cnpj varchar(100),
+    telefone varchar(11),
+    cidade varchar(100)
+);
+create table Suporte_Tecnico (
+    numero_chamado int primary key auto_increment,
+    data_abertura date,
+    problema varchar(100),
+    prioridade varchar(100),
+    status_emergencia varchar(100),
+    data_encerramento date
+);
+
+create table Manutencao (
+    codigi_manutencao int primary key 
+)
+
+insert into Colaboradores (nome_colaborador, cpf, email, cargo, data_adimisao)values
+('Valentim', '123456789', 'valentim@email', 'Diretor', '2025-04-30'),
+('Roberto', '234567891', 'roberto@email', 'Cordenador', '2025-03-07'),
+('Lucas', '345678912', 'lucas@email','Tecnico','2025-09-12');
+-- id_exemplo primary key auto_increment
+insert into Departamento (nome_depart, localizacao)values
+('Produção', 'R. General Jokyz'),
+('Engenharia', 'R. Presidente Ghost'),
+('Qualidade', 'Av. Geladas'),
+('Logística', 'Av. Bahnana'),
+('Tecnologia e Informação', 'Av. do Chá' );
+
+insert into Fornecedor (razao_social, cnpj, telefone, cidade)values
+('Renata Tecnologias', '987654321', '11111111111', 'Florianópilis'),
+('Du Computadores', '876543219', '22222222222', 'Curitiba'),
+('Demas', '765432198', '33333333333', 'Chapecó');
+
+
+
+
+insert into Equipamentos (equipamento, patrimonio, descricao, fabricante, modelo, data_aquisicao, status_equipamento, categoria)values
+('Computador', 5000, 'Computador DELL potente', 'Du Computadores', 'PRO 3', '2026-02-03', 'Novo', 'Computação'),
+('Notebook', 4500, 'Notebook HP para escritório', 'Renata Tecnologias', 'SUPERLIGHT', '2025-12-06', 'Bom', 'Computação'),
+('Switches', 1000, 'Switches Aderencia', 'Demas', 'Vermelho', '2026-01-30', 'Novo', 'Mobilidade'),
+('Impressora', 2000, 'Impressora colorida', 'Renata Tecnologias', 'HP master', '2024-08-25', 'Bom', 'Impressão');
+
+insert into Suporte_Tecnico (data_abertura, problema, prioridade, status_emergencia, data_encerramento)values
+('2026-06-09', 'PC não liga', 'Urgente', 'Novo', '2026-06-09'),
+('2024-08-24', 'Impressora não imprime cores', 'Necessário', 'Antigo', '2024-08-25');
+

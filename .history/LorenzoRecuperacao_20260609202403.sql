@@ -1,0 +1,115 @@
+create database Empresa;
+use Empresa;
+create table Colaboradores (
+    id_colaborador int primary key auto_increment,
+    nome_colaborador varchar(100),
+    cpf varchar(100) ,
+    email varchar(100),
+    cargo varchar(100),
+    data_adimisao date
+);
+create table Departamento (
+    identificador int key auto_increment,
+    nome_depart varchar(100),
+    localizacao varchar(100)
+);
+create table Equipamentos (
+    id_equipamento int primary key auto_increment,
+    equipamento varchar(100),
+    patrimonio int,
+    descricao varchar(1000),
+    fabricante varchar(100),
+    modelo varchar(100),
+    data_aquisicao date,
+    status_equipamento varchar(100),
+    categoria varchar(100)
+);
+create table Fornecedor (
+    id_fornecedor int primary key auto_increment,
+    razao_social varchar(100),
+    cnpj varchar(100),
+    telefone varchar(11),
+    cidade varchar(100)
+);
+create table Suporte_Tecnico (
+    numero_chamado int primary key auto_increment,
+    data_abertura date,
+    problema varchar(100),
+    prioridade varchar(100),
+    status_emergencia varchar(100),
+    data_encerramento date
+);
+
+create table Manutencao (
+    codigo_manutencao int primary key auto_increment,
+    data_manutencao date,
+    descricao_servico varchar(100),
+    tempo_gasto varchar(100),
+    custo_manutencao varchar(100)
+);
+
+insert into Colaboradores (nome_colaborador, cpf, email, cargo, data_adimisao)values
+('Valentim', '123456789', 'valentim@email', 'Diretor', '2025-04-30'),
+('Roberto', '234567891', 'roberto@email', 'Cordenador', '2025-03-07'),
+('Lucas', '345678912', 'lucas@email','Tecnico','2025-09-12');
+-- id_exemplo primary key auto_increment
+insert into Departamento (nome_depart, localizacao)values
+('Produção', 'R. General Jokyz'),
+('Engenharia', 'R. Presidente Ghost'),
+('Qualidade', 'Av. Geladas'),
+('Logística', 'Av. Bahnana'),
+('Tecnologia e Informação', 'Av. do Chá' );
+
+insert into Fornecedor (razao_social, cnpj, telefone, cidade)values
+('Renata Tecnologias', '987654321', '11111111111', 'Florianópilis'),
+('Du Computadores', '876543219', '22222222222', 'Curitiba'),
+('Demas', '765432198', '33333333333', 'Chapecó');
+
+
+
+
+insert into Equipamentos (equipamento, patrimonio, descricao, fabricante, modelo, data_aquisicao, status_equipamento, categoria)values
+('Computador', 5000, 'Computador DELL potente', 'Du Computadores', 'PRO 3', '2026-02-03', 'Novo', 'Computação'),
+('Notebook', 4500, 'Notebook HP para escritório', 'Renata Tecnologias', 'SUPERLIGHT', '2025-12-06', 'Bom', 'Computação'),
+('Switches', 1000, 'Switches Aderencia', 'Demas', 'Vermelho', '2026-01-30', 'Novo', 'Mobilidade'),
+('Impressora', 2000, 'Impressora colorida', 'Renata Tecnologias', 'HP master', '2024-08-25', 'Bom', 'Impressão');
+
+insert into Suporte_Tecnico (data_abertura, problema, prioridade, status_emergencia, data_encerramento)values
+('2026-06-09', 'PC não liga', 'Urgente', 'Novo', '2026-06-09'),
+('2024-08-24', 'Impressora não imprime cores', 'Necessário', 'Antigo', '2024-08-25');
+
+insert into Manutencao (data_manutencao, descricao_servico, tempo_gasto, custo_manutencao)values
+('2026-06-09', 'Trocou a placa de mãe', '3h', 'R$100');
+
+--1 Liste todos os departamentos cadastrados na empresa.
+select * from Departamento;
+--2 Liste o nome, cargo e e-mail corporativo de todos os colaboradores.
+select nome_colaborador, cargo, email from Colaboradores;
+--3 Exiba o patrimônio, descrição e fabricante de todos os equipamentos cadastrados.
+select patrimonio, descricao, fabricante from Equipamentos;
+--4 Exiba apenas a descrição e o status dos equipamentos.
+select descricao, status_equipamento from Equipamentos;
+--5 Liste os colaboradores admitidos após uma determinada data informada pelo professor.
+select * from Colaboradores where data_adimisao > 2025-04-01;
+--6 Exiba todos os equipamentos cuja data de aquisição seja posterior a uma data informada pelo professor.
+select * from Equipamentos where data_aquisicao > 2026-01-01;
+--7 Liste todos os fornecedores localizados em uma cidade específica.
+select * from Fornecedor 
+--8 Exiba os equipamentos pertencentes a uma categoria informada pelo professor.
+--9 Liste os colaboradores que ocupam um cargo informado pelo professor.
+--10 Exiba os fornecedores que possuem telefone cadastrado.
+--11 Liste os equipamentos cuja descrição contenha uma palavra ou trecho informado pelo professor.
+--12 Exiba os chamados com status "Fechado".
+--13 Liste os chamados com prioridade "Alta".
+--14 Exiba todos os equipamentos ordenados pela descrição em ordem alfabética.
+--15 Liste os equipamentos ordenados pela data de aquisição da mais recente para a mais antiga.
+--16 Exiba a quantidade total de colaboradores cadastrados na empresa.
+--17 Apresente a quantidade total de equipamentos cadastrados.
+--18 Exiba a data mais antiga de admissão entre todos os colaboradores.
+--19 Apresente a quantidade de equipamentos cadastrados em cada categoria.
+--20 Exiba a quantidade de equipamentos cadastrados por fornecedor.
+--21 Liste o nome dos colaboradores e o nome dos departamentos aos quais pertencem.
+--22 Exiba a descrição dos equipamentos juntamente com o nome de suas respectivas categorias.
+--23 Liste a descrição do equipamento, a razão social do fornecedor e o status do equipamento.
+--24 Exiba o(s) equipamento(s) com a data de aquisição mais recente cadastrada no sistema.
+--25 Liste os colaboradores cuja data de admissão seja superior à data média de admissão dos colaboradores cadastrados.

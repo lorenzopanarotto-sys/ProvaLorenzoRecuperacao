@@ -1,0 +1,23 @@
+create database Empresa;
+use Empresa;
+create table Colaboradores (
+    nome_colaborador varchar(100),
+    cpf varchar(100),
+    email varchar(100),
+    cargo varchar(100),
+    data_adimisao date
+);
+create table Departamento (
+    identificador int,
+    nome_depart varchar(100),
+    localizacao varchar(100),
+);
+create table Equipamentos (
+    equipamento varchar(100),
+    patrimonio decimal(100,00),
+    descricao varchar(1000)
+    fabricante varchar(100),
+    modelo varchar(100),
+    data_aquisicao date,
+    
+)
